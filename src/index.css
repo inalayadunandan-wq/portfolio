@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variable Themes ────────────────────────────────────────────────────── */
+:root {
+  /* Default: Dark + Indigo */
+  --bg:            #0B0F19;
+  --bg-secondary:  #0f1624;
+  --surface:       #111827;
+  --surface-2:     #1a2236;
+  --border:        #1F2937;
+  --border-2:      #2d3748;
+  --text:          #E5E7EB;
+  --text-muted:    #6B7280;
+  --text-subtle:   #9CA3AF;
+  --primary:       #6366F1;
+  --primary-light: #818CF8;
+  --primary-dim:   rgba(99,102,241,0.12);
+  --primary-glow:  rgba(99,102,241,0.20);
+  --scrollbar-thumb: #1F2937;
+}
+
+/* ── ACCENT PRESETS (applied to :root via JS class on <html>) ─────────────── */
+html.accent-indigo  { --primary:#6366F1; --primary-light:#818CF8; --primary-dim:rgba(99,102,241,0.12); --primary-glow:rgba(99,102,241,0.20); }
+html.accent-violet  { --primary:#7C3AED; --primary-light:#8B5CF6; --primary-dim:rgba(124,58,237,0.12); --primary-glow:rgba(124,58,237,0.20); }
+html.accent-orange  { --primary:#F97316; --primary-light:#FB923C; --primary-dim:rgba(249,115,22,0.12);  --primary-glow:rgba(249,115,22,0.20); }
+html.accent-rose    { --primary:#F43F5E; --primary-light:#FB7185; --primary-dim:rgba(244,63,94,0.12);   --primary-glow:rgba(244,63,94,0.20); }
+html.accent-emerald { --primary:#10B981; --primary-light:#34D399; --primary-dim:rgba(16,185,129,0.12);  --primary-glow:rgba(16,185,129,0.20); }
+html.accent-sky     { --primary:#0EA5E9; --primary-light:#38BDF8; --primary-dim:rgba(14,165,233,0.12);  --primary-glow:rgba(14,165,233,0.20); }
+html.accent-amber   { --primary:#D97706; --primary-light:#F59E0B; --primary-dim:rgba(217,119,6,0.12);   --primary-glow:rgba(217,119,6,0.20); }
+
+/* ── DARK MODE (default) ────────────────────────────────────────────────────── */
+html.dark {
+  --bg:            #0B0F19;
+  --bg-secondary:  #0f1624;
+  --surface:       #111827;
+  --surface-2:     #1a2236;
+  --border:        #1F2937;
+  --border-2:      #2d3748;
+  --text:          #E5E7EB;
+  --text-muted:    #6B7280;
+  --text-subtle:   #9CA3AF;
+  --scrollbar-thumb: #1F2937;
+}
+
+/* ── LIGHT MODE ─────────────────────────────────────────────────────────────── */
+html.light {
+  --bg:            #F9FAFB;
+  --bg-secondary:  #F3F4F6;
+  --surface:       #FFFFFF;
+  --surface-2:     #F3F4F6;
+  --border:        #E5E7EB;
+  --border-2:      #D1D5DB;
+  --text:          #111827;
+  --text-muted:    #6B7280;
+  --text-subtle:   #9CA3AF;
+  --scrollbar-thumb: #D1D5DB;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection { background: var(--primary-dim); color: var(--text); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-2); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* CSS-var driven utility classes used throughout components */
+  .bg-theme        { background-color: var(--bg); }
+  .bg-surface-theme{ background-color: var(--surface); }
+  .border-theme    { border-color: var(--border); }
+  .text-theme      { color: var(--text); }
+  .text-muted-theme{ color: var(--text-muted); }
+  .text-primary-theme { color: var(--primary); }
+}
